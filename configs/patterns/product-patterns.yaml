@@ -1,0 +1,134 @@
+# Multi-Language Product URL Pattern Configuration
+# Central repository for product URL detection patterns across languages
+
+# Global Universal Patterns (language-agnostic)
+universal:
+  - "/p/"
+  - "/item/"
+  - "/sku/"
+  - "/dp/"       # Amazon-style
+  - "/pid/"
+  - "/id/"
+  - "/buy/"
+  - "-p-"       # Some sites use dashes
+  - "_p_"       # Underscore variants
+
+# English Language Patterns
+english:
+  primary:
+    - "/product/"
+    - "/products/"
+    - "/item/"
+    - "/items/"
+    - "/shop/"
+    - "/store/"
+    - "/buy/"
+    - "/goods/"
+    - "/merchandise/"
+  
+  secondary:
+    - "/catalog/"
+    - "/inventory/"
+    - "/collection/"
+    - "/collections/"
+    - "/listing/"
+    - "/details/"
+    
+  brand_specific:
+    - "/product-detail/"
+    - "/product-page/"
+    - "/item-detail/"
+    - "/product-info/"
+
+# Turkish Language Patterns
+turkish:
+  primary:
+    - "/urun/"        # product
+    - "/urunler/"     # products
+    - "/magaza/"      # store
+    - "/alisveris/"   # shopping
+    - "/satin-al/"    # buy
+    - "/detay/"       # detail
+    
+  secondary:
+    - "/katalog/"     # catalog
+    - "/koleksiyon/"  # collection
+    - "/eşya/"        # goods/items
+    - "/mal/"         # goods
+    - "/satış/"       # sale
+    
+  brand_specific:
+    - "/urun-detayi/"    # product-detail
+    - "/urun-sayfasi/"   # product-page
+    - "/eşya-detay/"     # item-detail
+
+# Platform-Specific Patterns
+platforms:
+  shopify:
+    - "/products/"
+    - "/collections/*/products/"
+    - "/pages/products/"
+    
+  woocommerce:
+    - "/product/"
+    - "/shop/"
+    - "/store/"
+    - "/product-category/" # often contains products
+    
+  magento:
+    - "/catalog/product/"
+    - "/products/"
+    - "/.html"        # Magento often uses .html endings
+    
+  opencart:
+    - "/product/"
+    - "/index.php?route=product/"
+    
+  ikas:
+    - "/[brand-product-name]"  # Root-level product URLs like /birkenstock-arizona-eva-black
+
+# Regex Patterns for Complex Matching
+regex_patterns:
+  # Shopify collection-product patterns
+  - pattern: "/collections/[^/]+/products/[^/]+"
+    confidence: 0.95
+    description: "Shopify collection-based product URLs"
+    
+  # Product ID patterns
+  - pattern: "/product[s]?/[0-9]+"
+    confidence: 0.9
+    description: "Numeric product ID"
+    
+  - pattern: "/item[s]?/[a-zA-Z0-9-]+"
+    confidence: 0.8
+    description: "Alphanumeric item identifier"
+    
+  - pattern: "/p/[0-9a-zA-Z-_]+"
+    confidence: 0.85
+    description: "Short product path"
+    
+  # Turkish product patterns
+  - pattern: "/urun[ler]?/[a-zA-Z0-9-ğüşıöçĞÜŞİÖÇ]+"
+    confidence: 0.9
+    description: "Turkish product with Turkish characters"
+    
+  # ikas platform patterns (root-level products)
+  - pattern: "^/[a-z0-9]+-[a-z0-9-]+$"
+    confidence: 0.85
+    description: "ikas root-level product URLs with brand-product-name pattern"
+
+# Confidence Scoring Rules
+confidence_rules:
+  exact_match: 1.0
+  partial_match: 0.8
+  regex_match: 0.7
+  fallback: 0.5
+  
+# Pattern Priority (higher number = higher priority)  
+priority:
+  brand_specific: 100
+  platform_specific: 90
+  language_primary: 80
+  language_secondary: 70
+  universal: 60
+  regex: 50

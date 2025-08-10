@@ -1,0 +1,131 @@
+# Site-specific configuration for thecelebi.com
+# Platform: ikas | Language: english
+# Requires JSON-LD structured data extraction
+
+platform: ikas
+language: english
+confidence: 0.95
+productPatterns:
+- "/[product-name]"  # Simple root-level product slugs
+- "brooch"           # Product type indicators
+- "gloves"
+- "necklace"
+- "earrings"
+- "bracelet"
+excludePatterns:
+# ikas platform exclusions
+- "/collections$"
+- "/collections/$"
+- "/apps/"
+- "/tools/"
+- "/password"
+- "/challenge"
+# Fashion category exclusions specific to celebi
+- "/woman"
+- "/men"
+- "/clothing"
+- "/accessories"
+- "/shoes"
+- "/bags"
+- "/dresses"
+- "/shirts"
+- "/skirts"
+- "/jackets"
+- "/outerwear"
+- "/knitwear"
+- "/jewelry"
+- "/jewellery"
+- "/gloves"
+- "/hats"
+- "/sunglasses"
+- "/shoes-1"
+- "/shirts-1"
+- "/shirts-2"
+- "/knitwear-1"
+- "/knitwear-2"
+- "/jackets-blazers"
+- "/outerwear-coats"
+- "/shoes-accessories"
+- "/hats-veils"
+- "/handle-bags"
+- "/turban"
+- "/brooches"
+- "/earrings"
+- "/bracelets"
+- "/headbands"
+- "/boots"
+- "/shawls"
+- "/hair-accessories"
+- "/eyewear"
+- "/denim"
+- "/trenchcoat"
+
+# ikas uses JSON-LD structured data for product information
+selectors:
+  title:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] name"
+  - "script[type='application/ld+json'] .name"
+  # HTML fallbacks
+  - ".product-title"
+  - ".product-name" 
+  - "h1.product-title"
+  - "h1"
+  - ".product h1"
+  
+  price:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] offers.price"
+  - "script[type='application/ld+json'] .price"
+  - "script[type='application/ld+json'] sellPrice"
+  # HTML fallbacks
+  - ".product-price"
+  - ".price"
+  - "[data-price]"
+  - ".money"
+  - ".price-current"
+  
+  description:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] description"
+  - "script[type='application/ld+json'] .description"
+  # HTML fallbacks
+  - ".product-description"
+  - ".product-info"
+  - ".product-details"
+  - ".description"
+  
+  availability:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] offers.availability"
+  - "script[type='application/ld+json'] availability"
+  # HTML fallbacks
+  - ".product-availability"
+  - ".stock-status"
+  - ".add-to-cart"
+  - "[data-add-to-cart]"
+  
+  image:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] image"
+  - "script[type='application/ld+json'] images"
+  - "script[type='application/ld+json'] .image"
+  # HTML fallbacks
+  - ".product-image img"
+  - ".product-photos img"
+  - ".product-gallery img"
+  - ".main-product-image img"
+  - ".product img"
+
+currency:
+  symbol: €
+  code: EUR
+  name: Euro
+performanceProfile: fast
+renderMode: never
+
+# Platform Details:
+# ikas platform uses JSON-LD structured data extensively
+# Individual product URLs: /pearl-gloves, /brooch-9, /necklace
+# Category URLs (excluded): /woman, /accessories, /jewelry, etc.
+# Requires special parsing of embedded JSON schema data

@@ -1,0 +1,100 @@
+# Auto-generated configuration for maguireshoes.com
+# Generated: 2025-08-10T20:52:10.155542
+# Platform: shopify | Language: english
+# Confidence: 0.88
+# URLs analyzed: 5584
+
+platform: shopify
+language: english
+confidence: 0.8848940805223695
+productPatterns:
+- /products/
+- /collections/*/products/
+- /collections/
+- /collections-
+- /collections
+- /products/
+- /products-
+- /products
+- /fr/
+- /fr-
+- /fr
+excludePatterns:
+- /apps/
+- /policies/
+- /about
+- /news
+selectors:
+  title:
+  - .product__title
+  - .product-form__title
+  - h1.product__title
+  - '[data-product-title]'
+  - h1
+  price:
+  - .price
+  - .product-form__price
+  - '[data-price]'
+  - .money
+  - .product__price
+  - .price__current
+  - .price-item--regular
+  description:
+  - .product__description
+  - .product__accordion .rte
+  - .product-form__text
+  - '[data-product-description]'
+  - .product__text
+  - .rte
+  availability:
+  - .product-form__buttons
+  - .btn--add-to-cart
+  - '[data-add-to-cart]'
+  - .product-form__cart-submit
+  - .shopify-payment-button
+  image:
+  - .product__media img
+  - .product__photo img
+  - .product-media img
+  - .product__modal-opener img
+  - .product-single__photo img
+currency:
+  symbol: $
+  code: USD
+  name: US Dollar
+performanceProfile: fast
+renderMode: never
+
+# Pattern Discovery Details:
+# Product Patterns:
+#   /products/ (confidence: 0.90, frequency: 2352)
+#     Reasoning: Platform-specific pattern for shopify
+#   /collections/ (confidence: 0.90, frequency: 2648)
+#     Reasoning: Potential product segment (freq: 2648, pos0: 1324)
+#   /collections- (confidence: 0.90, frequency: 0)
+#     Reasoning: Potential product segment (freq: 2648, pos0: 1324)
+#   /collections (confidence: 0.90, frequency: 2648)
+#     Reasoning: Potential product segment (freq: 2648, pos0: 1324)
+#   /products/ (confidence: 0.84, frequency: 2352)
+#     Reasoning: Potential product segment (freq: 2352, pos0: 1176)
+#   /products- (confidence: 0.84, frequency: 0)
+#     Reasoning: Potential product segment (freq: 2352, pos0: 1176)
+#   /products (confidence: 0.84, frequency: 2352)
+#     Reasoning: Potential product segment (freq: 2352, pos0: 1176)
+#   /fr/ (confidence: 0.90, frequency: 2792)
+#     Reasoning: Potential product segment (freq: 2792, pos0: 2792)
+#   /fr- (confidence: 0.90, frequency: 0)
+#     Reasoning: Potential product segment (freq: 2792, pos0: 2792)
+#   /fr (confidence: 0.90, frequency: 2792)
+#     Reasoning: Potential product segment (freq: 2792, pos0: 2792)
+# Exclude Patterns:
+#   /collections$ (confidence: 0.95, frequency: 0)
+#     Reasoning: Platform-specific exclude pattern for shopify
+#   /apps/ (confidence: 0.95, frequency: 0)
+#     Reasoning: Platform-specific exclude pattern for shopify
+#   /policies/ (confidence: 0.95, frequency: 0)
+#     Reasoning: Platform-specific exclude pattern for shopify
+#   /about (confidence: 0.80, frequency: 32)
+#     Reasoning: Common non-product segment
+#   /news (confidence: 0.80, frequency: 368)
+#     Reasoning: Common non-product segment

@@ -1,0 +1,83 @@
+name: "Shopify Template"
+platform: shopify
+priority: 100
+config:
+  # Multi-language product patterns
+  productPatterns:
+    english:
+      - "/products/"
+      - "/collections/*/products/"
+      - "/product/"
+    turkish:
+      - "/urunler/"
+      - "/koleksiyonlar/*/urunler/"
+      - "/urun/"
+    universal:
+      - "/p/"
+  
+  # Multi-language exclude patterns
+  excludePatterns:
+    english:
+      - "/collections"
+      - "/pages/"
+      - "/blogs/"
+      - "/cart"
+      - "/checkout" 
+      - "/account"
+      - "/search"
+      - "/policies/"
+    turkish:
+      - "/koleksiyonlar"
+      - "/sayfalar/"
+      - "/bloglar/"
+      - "/sepet"
+      - "/odeme"
+      - "/hesap"
+      - "/arama"
+      - "/politikalar/"
+    universal:
+      - "/apps/"
+      - "/tools/"
+      - "/admin/"
+  selectors:
+    productLinks: "a[href*='/products/']"
+    categoryLinks: ".collection-nav a, .menu__link[href*='/collections/']"
+    paginationLinks: ".pagination a, .pagination__item a"
+    title:
+      - ".product__title"
+      - ".product-form__title" 
+      - "h1.product__title"
+      - "[data-product-title]"
+      - ".h1"
+    price:
+      - ".price"
+      - ".product-form__price"
+      - "[data-price]"
+      - ".money"
+      - ".product__price"
+      - ".price__current"
+      - ".price-item--regular"
+    description:
+      - ".product__description"
+      - ".product__accordion .rte"
+      - ".product-form__text"
+      - "[data-product-description]"
+      - ".product__text"
+    availability:
+      - ".product-form__buttons"
+      - ".btn--add-to-cart"
+      - "[data-add-to-cart]"
+      - ".product-form__cart-submit"
+      - ".shopify-payment-button"
+    image:
+      - ".product__media img"
+      - ".product__photo img"
+      - ".product-media img"
+      - ".product__modal-opener img"
+      - ".product-single__photo img"
+  customHeaders:
+    Accept-Language: "en-US,en;q=0.9"
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  userAgent: "Mozilla/5.0 (compatible; ShopifyCrawler/1.0)"
+  performanceProfile: "fast"
+  renderMode: "never"

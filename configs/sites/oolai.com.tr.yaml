@@ -1,0 +1,63 @@
+productPatterns:
+  - "/oolai-"
+  - "/dreamy-"
+  - "/chocolate-"
+  - "/jasmine-"
+  - "/magnetic-"
+  - "/-teabag/"
+  - "/matcha"
+  - "/tulsi"
+  - "/pearls"
+  - "/mint"
+  - "/bardak/"
+  - "/kutusu/"
+excludePatterns:
+  - /cart
+  - /checkout
+  - /search
+  - /login
+  - /register
+  - /about
+  - /contact
+  - /policy
+  - /terms
+  - /privacy
+  - /blog
+  - /magaza
+  - /iletisim
+  - /hakkimizda
+  - /yesil-cay
+  - /beyaz-cay  
+  - /oolong
+  - /bitki-ve-meyve-caylari
+  - /teneke-kutu
+  - /piramit-caylar
+  - /aksesuarlar
+  - /tanisma-paketleri
+  - /hediye-paketleri
+  - /allure
+  - /glamour
+selectors:
+  title:
+    - .product_title
+    - h1.entry-title
+  price:
+    - .woocommerce-Price-amount
+    - .price
+  description:
+    - .woocommerce-product-details__short-description
+    - .product_meta
+  availability:
+    - .stock
+    - .woocommerce-variation-availability
+  image:
+    - .woocommerce-product-gallery__image img
+platform: woocommerce
+confidence: 0.95
+currency:
+  symbol: "₺"
+  code: "TRY"
+  name: "Turkish Lira"
+language: "tr"
+performanceProfile: balanced
+renderMode: fallback

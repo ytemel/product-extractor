@@ -1,0 +1,183 @@
+# Site-specific configuration overrides
+# This file allows customization for specific e-commerce sites
+
+# Default configuration for any unconfigured domain
+_default:
+  productPatterns:
+    - "/products/"
+    - "/product/"
+    - "/items/"
+    - "/item/"
+    - "/p/"
+    - "/shop/"
+    - "/buy/"
+  excludePatterns:
+    - "/categories/"
+    - "/category/"
+    - "/search/"
+    - "/cart/"
+    - "/checkout/"
+    - "/account/"
+    - "/login/"
+    - "/register/"
+    # Turkish non-product pages
+    - "gizlilik"      # privacy
+    - "guvenlik"      # security  
+    - "politikasi"    # policy
+    - "hakkimizda"    # about-us
+    - "iletisim"      # contact
+    - "blog"          # blog
+    - "sss"           # faq
+    # English non-product pages
+    - "privacy"
+    - "security"
+    - "policy"
+    - "about"
+    - "about-us"
+    - "contact"
+    - "faq"
+    - "terms"
+    - "legal"
+    - "help"
+    - "support"
+  selectors:
+    title: 
+      - "h1"
+      - "[data-testid*='title']"
+      - ".product-title"
+      - "[class*='title']"
+      - "[id*='title']"
+      - ".product-name"
+      - "[class*='name']"
+    price:
+      - "[class*='price']:not([class*='original']):not([class*='was'])"
+      - "[data-testid*='price']"
+      - "[id*='price']"
+      - ".cost"
+      - "[class*='cost']"
+      - "[class*='current-price']"
+      - ".price-current"
+    description:
+      - "[class*='description']"
+      - "[data-testid*='description']"
+      - ".product-desc"
+      - ".desc"
+      - "[class*='detail']"
+      - ".product-details"
+      - ".overview"
+    availability:
+      - "[class*='stock']"
+      - "[class*='availability']"
+      - "[data-testid*='stock']"
+      - "[data-testid*='availability']"
+      - ".inventory"
+      - "[class*='inventory']"
+    image:
+      - "[class*='product-image'] img"
+      - "[class*='main-image'] img"
+      - "[data-testid*='image'] img"
+      - ".product-photo img"
+      - ".hero-image img"
+      - "[class*='hero'] img"
+  customHeaders:
+    Accept-Language: "en-US,en;q=0.9"
+  userAgent: "Mozilla/5.0 (compatible; WebCrawler/1.0)"
+
+# Oolai Turkish tea e-commerce site
+oolai.com.tr:
+  productPatterns:
+    - "/yesil-cay/"     # green tea
+    - "/beyaz-cay/"     # white tea  
+    - "/oolong/"        # oolong tea
+    - "/bitki-cay/"     # herbal tea
+    - "/meyve-cay/"     # fruit tea
+    - "/koleksiyon/"    # collections
+    - "/hediye/"        # gifts
+    - "/aksesuarlar/"   # accessories
+    - "/cay/"           # tea (general)
+    - "/urun/"          # product
+    - "/urunler/"       # products
+  excludePatterns:
+    - "/sepet"          # cart
+    - "/odeme"          # payment
+    - "/hesap"          # account
+    - "/giris"          # login
+    - "/kayit"          # register
+    - "/arama"          # search
+    - "/kategoriler"    # categories
+    # Turkish non-product pages
+    - "gizlilik"        # privacy
+    - "guvenlik"        # security  
+    - "politikasi"      # policy
+    - "hakkimizda"      # about-us
+    - "iletisim"        # contact
+    - "blog"            # blog
+    - "sss"             # faq
+    # English non-product pages  
+    - "privacy"
+    - "security"
+    - "policy"
+    - "about"
+    - "about-us"
+    - "contact"
+    - "faq"
+    - "terms"
+    - "legal"
+    - "help"
+    - "support"
+  selectors:
+    productLinks: "a[href*='/yesil-cay/'], a[href*='/beyaz-cay/'], a[href*='/oolong/'], a[href*='/bitki-cay/'], a[href*='/meyve-cay/'], a[href*='/koleksiyon/'], a[href*='/cay/']"
+    categoryLinks: ".menu a, .navigation a, .category-nav a"
+    paginationLinks: ".pagination a, .pager a"
+    # Product extraction selectors (Turkish tea site specific)
+    title:
+      - "h1"
+      - ".product-title"
+      - ".product-name" 
+      - "[class*='title']"
+      - ".urun-adi"
+      - ".cay-adi"
+    price:
+      - "[class*='price']:not([class*='original']):not([class*='old'])"
+      - ".fiyat"
+      - ".price"
+      - "[data-price]"
+      - "[class*='fiyat']"
+      - ".product-price"
+      - ".current-price"
+      - ".amount"
+      - "[class*='amount']"
+      - ".cost"
+      - "[class*='cost']"
+      - "script[type='application/ld+json']"
+    description:
+      - ".description"
+      - ".aciklama"
+      - ".product-description"
+      - "[class*='description']"
+      - "[class*='aciklama']"
+      - ".product-details"
+    availability:
+      - ".stock"
+      - ".stok" 
+      - "[class*='stock']"
+      - "[class*='stok']"
+      - ".availability"
+      - ".musaitlik"
+      - ".add-to-cart"
+      - "[class*='add-to-cart']"
+      - ".quantity"
+      - "[class*='quantity']"
+      - ".purchase"
+      - "[class*='purchase']"
+      - ".buy"
+      - ".satin-al"
+    image:
+      - ".product-image img"
+      - ".urun-resim img"
+      - ".main-image img"
+      - "[class*='product-image'] img"
+      - "[class*='hero'] img"
+  customHeaders:
+    Accept-Language: "tr-TR,tr;q=0.9,en;q=0.7"
+  userAgent: "Mozilla/5.0 (compatible; OolaiCrawler/1.0)"

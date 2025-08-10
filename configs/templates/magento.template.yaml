@@ -1,0 +1,47 @@
+name: "Magento Template"
+platform: magento
+priority: 85
+config:
+  productPatterns:
+    - "/catalog/product/"
+    - "/products/"
+    - ".html"
+  excludePatterns:
+    - "/catalog/category/"
+    - "/catalogsearch/"
+    - "/customer/"
+    - "/checkout/"
+    - "/cms/"
+  selectors:
+    productLinks: "a[href*='/catalog/product/'], .product-item-link"
+    categoryLinks: ".category-item a, .navigation a"
+    paginationLinks: ".pages a, .pager a"
+    title:
+      - ".page-title"
+      - "h1.page-title"
+      - ".product-item-name"
+      - ".product-name"
+    price:
+      - ".price"
+      - ".regular-price"
+      - ".special-price"
+      - ".price-box .price"
+      - ".price-wrapper"
+    description:
+      - ".product.attribute.description"
+      - ".product-info-main .value"
+      - ".short-description"
+    availability:
+      - ".stock"
+      - ".available"
+      - ".unavailable"
+      - "#product-addtocart-button"
+    image:
+      - ".product-image-main img"
+      - ".fotorama__img"
+      - ".product-image-photo"
+  customHeaders:
+    Accept-Language: "en-US,en;q=0.9"
+  userAgent: "Mozilla/5.0 (compatible; MagentoCrawler/1.0)"
+  performanceProfile: "balanced"
+  renderMode: "fallback"

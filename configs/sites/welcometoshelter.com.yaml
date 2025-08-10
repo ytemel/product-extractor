@@ -1,0 +1,73 @@
+# Auto-generated configuration for welcometoshelter.com
+# Platform: ikas | Language: english
+# Root-level product URL patterns detected
+
+platform: ikas
+language: english
+confidence: 0.95
+productPatterns:
+- "/[brand-product-name]"  # Root-level hyphenated product URLs
+- "^/[a-z0-9]+-[a-z0-9-]+$"  # Regex for brand-product-name pattern
+excludePatterns:
+- "/pages/"
+- "/blogs/"
+- "/about"
+- "/contact" 
+- "/help"
+- "/support"
+- "/terms"
+- "/privacy"
+- "/faq"
+- "/sitemap"
+- "/cart"
+- "/checkout"
+- "/login"
+- "/register"
+selectors:
+  title:
+  - ".product-title"
+  - ".product-name"
+  - "h1.product-title"
+  - "[data-product-title]"
+  - "h1"
+  - ".product h1"
+  price:
+  - ".product-price"
+  - ".price"
+  - "[data-price]"
+  - ".product-price-current"
+  - ".price-current"
+  - ".money"
+  description:
+  - ".product-description"
+  - ".product-info"
+  - ".product-details"
+  - "[data-product-description]"
+  - ".product-content"
+  - ".description"
+  availability:
+  - ".product-availability"
+  - ".add-to-cart"
+  - ".buy-now"
+  - "[data-add-to-cart]"
+  - ".product-form button"
+  - ".stock-status"
+  image:
+  - ".product-image img"
+  - ".product-photos img"
+  - ".product-gallery img"
+  - ".main-product-image img"
+  - ".product img"
+currency:
+  symbol: €
+  code: EUR
+  name: Euro
+performanceProfile: fast
+renderMode: never
+
+# Platform Details:
+# ikas platform uses root-level product URLs like:
+# - /birkenstock-arizona-eva-black  
+# - /e8-by-miista-kristi-mules
+# - /baserange-apron-dress-wild-silk
+# Pattern: /[brand]-[product]-[variant/color/material]

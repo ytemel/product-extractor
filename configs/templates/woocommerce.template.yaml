@@ -1,0 +1,80 @@
+name: "WooCommerce Template"
+platform: woocommerce
+priority: 90
+config:
+  # Multi-language product patterns
+  productPatterns:
+    english:
+      - "/product/"
+      - "/shop/"
+      - "/products/"
+      - "/store/"
+    turkish:
+      - "/urun/"
+      - "/magaza/"
+      - "/alisveris/"
+    universal:
+      - "/p/"
+      - "/item/"
+  
+  # Multi-language exclude patterns  
+  excludePatterns:
+    english:
+      - "/product-category/"
+      - "/product-tag/"
+      - "/cart/"
+      - "/checkout/"
+      - "/my-account/"
+      - "/shop/page/"
+      - "/blog/"
+      - "/category/"
+    turkish:
+      - "/urun-kategorisi/"
+      - "/sepet/"
+      - "/odeme/"
+      - "/hesabim/"
+      - "/magaza/sayfa/"
+      - "/blog/"
+      - "/kategori/"
+    universal:
+      - "/wp-admin/"
+      - "/wp-content/"
+      - "/wp-includes/"
+  selectors:
+    productLinks: "a[href*='/product/'], .woocommerce-LoopProduct-link"
+    categoryLinks: ".product-category a, .woocommerce-widget-layered-nav a"
+    paginationLinks: ".woocommerce-pagination a, .page-numbers a"
+    title:
+      - ".product_title"
+      - "h1.entry-title"
+      - ".summary h1"
+      - ".woocommerce-product-details__title"
+    price:
+      - ".woocommerce-Price-amount"
+      - ".price"
+      - ".amount"
+      - ".woocommerce-price-amount"
+      - "ins .woocommerce-Price-amount"
+      - ".current-price"
+    description:
+      - ".woocommerce-product-details__short-description"
+      - ".product_meta"
+      - ".woocommerce-Tabs-panel--description"
+      - ".single-product-summary"
+    availability:
+      - ".stock"
+      - ".woocommerce-variation-availability"
+      - ".single_add_to_cart_button"
+      - ".add_to_cart_button"
+      - ".out-of-stock"
+    image:
+      - ".woocommerce-product-gallery__image img"
+      - ".product-image img"
+      - ".wp-post-image"
+      - ".attachment-woocommerce_single img"
+  customHeaders:
+    Accept-Language: "en-US,en;q=0.9"
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  userAgent: "Mozilla/5.0 (compatible; WooCrawler/1.0)"
+  performanceProfile: "balanced"
+  renderMode: "fallback"

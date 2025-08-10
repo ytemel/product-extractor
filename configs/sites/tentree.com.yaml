@@ -1,0 +1,98 @@
+# Site-specific configuration for tentree.com
+# Platform: shopify | Language: english  
+# Updated with theme-specific selectors and structured data support
+
+platform: shopify
+language: english
+confidence: 0.95
+productPatterns:
+- "/products/"
+- "/collections/*/products/"
+excludePatterns:
+- "/collections$"
+- "/collections/$"
+- "/cart"
+- "/checkout"
+- "/account"
+- "/login"
+- "/blogs/"
+- "/pages/"
+- "/policies/"
+
+# Tentree uses custom theme selectors + extensive structured data
+selectors:
+  title:
+  # Structured data sources (primary)
+  - "script[type='application/ld+json'] name"
+  - "script[type='application/ld+json'] .name"
+  # HTML selectors (tentree-specific)  
+  - "span.current"
+  - ".product-title"
+  - "h1.product__title"
+  - "h1"
+  # Meta tag fallback
+  - "[property='og:title']"
+  
+  price:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] offers.price"
+  - "script[type='application/ld+json'] .price"
+  # HTML selectors
+  - ".price"
+  - ".product-price" 
+  - "[data-price]"
+  - ".money"
+  # Meta tags
+  - "[property='product:price:amount']"
+  
+  description:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] description"
+  - "script[type='application/ld+json'] .description"
+  # HTML selectors (tentree specific)
+  - ".product-description-wrapper"
+  - ".product-description"
+  - ".product__description"
+  - ".rte"
+  - ".product-details"
+  - ".product-content"
+  # Meta tag fallback
+  - "[property='og:description']"
+  
+  availability:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] offers.availability"
+  - "script[type='application/ld+json'] availability"
+  # HTML selectors
+  - ".product-form__buttons"
+  - ".btn--add-to-cart"
+  - ".add-to-cart"
+  - ".product-availability"
+  - ".stock-status"
+  
+  image:
+  # JSON-LD structured data (primary)
+  - "script[type='application/ld+json'] image"
+  - "script[type='application/ld+json'] .image"
+  # HTML selectors
+  - ".product__media img"
+  - ".product__photo img"
+  - ".product-image img"
+  - ".product-gallery img"
+  - ".product-media img[src*='cdn.shop']"
+  # Meta tags
+  - "[property='og:image']"
+  - "[property='og:image:secure_url']"
+
+currency:
+  symbol: $
+  code: USD
+  name: US Dollar
+performanceProfile: fast
+renderMode: fallback  # Changed to fallback for better structured data capture
+
+# Platform Details:
+# tentree.com uses Shopify with custom theme
+# Extensive structured data available via JSON-LD and ShopifyAnalytics
+# Product data embedded in JavaScript objects (Klaviyo, ShopifyAnalytics)
+# Custom CSS classes different from standard Shopify themes

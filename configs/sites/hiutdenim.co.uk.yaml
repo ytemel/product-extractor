@@ -1,0 +1,30 @@
+productPatterns:
+  - /products/
+  - /collections/*/products/
+excludePatterns:
+  - /cart
+  - /checkout
+  - /account
+  - /login
+selectors:
+  title:
+    - .product__title
+    - .product-form__title
+    - h1
+  price:
+    - .price
+    - .product-form__price
+    - "[data-price]"
+  description:
+    - .product__description
+    - .rte
+  availability:
+    - .product-form__buttons
+    - .btn--add-to-cart
+  image:
+    - .product__media img
+    - .product__photo img
+platform: shopify
+confidence: 0.3333333333333333
+performanceProfile: fast
+renderMode: never

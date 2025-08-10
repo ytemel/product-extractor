@@ -1,0 +1,69 @@
+# Auto-generated configuration for paketera.com
+# Generated: 2025-08-10T20:17:17.561891
+# Platform: unknown | Language: turkish
+# Confidence: 0.82
+# URLs analyzed: 140
+
+platform: unknown
+language: turkish
+confidence: 0.8193793911007026
+productPatterns:
+- /urun/
+- /urun-
+- /urun
+- /blog/
+- /blog-
+- /blog
+excludePatterns:
+- /blog
+selectors:
+  title:
+  - h1
+  - .product-title
+  - .product-name
+  - '[class*="title"]'
+  - '[class*="name"]'
+  price:
+  - .price
+  - '[class*="price"]'
+  - '[class*="cost"]'
+  - .amount
+  description:
+  - .description
+  - .product-description
+  - '[class*="description"]'
+  - .product-details
+  availability:
+  - .availability
+  - .stock
+  - .add-to-cart
+  - '[class*="stock"]'
+  image:
+  - .product-image img
+  - .main-image img
+  - .gallery img
+  - img[class*="product"]
+currency:
+  symbol: ₺
+  code: TRY
+  name: Turkish Lira
+performanceProfile: balanced
+renderMode: fallback
+
+# Pattern Discovery Details:
+# Product Patterns:
+#   /urun/ (confidence: 0.90, frequency: 94)
+#     Reasoning: Potential product segment (freq: 92, pos0: 92)
+#   /urun- (confidence: 0.90, frequency: 2)
+#     Reasoning: Potential product segment (freq: 92, pos0: 92)
+#   /urun (confidence: 0.90, frequency: 94)
+#     Reasoning: Potential product segment (freq: 92, pos0: 92)
+#   /blog/ (confidence: 0.51, frequency: 24)
+#     Reasoning: Potential product segment (freq: 24, pos0: 24)
+#   /blog- (confidence: 0.51, frequency: 0)
+#     Reasoning: Potential product segment (freq: 24, pos0: 24)
+#   /blog (confidence: 0.51, frequency: 24)
+#     Reasoning: Potential product segment (freq: 24, pos0: 24)
+# Exclude Patterns:
+#   /blog (confidence: 0.80, frequency: 24)
+#     Reasoning: Common non-product segment

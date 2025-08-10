@@ -1,0 +1,236 @@
+# Multi-Language Exclude URL Pattern Configuration
+# Central repository for non-product URL patterns to exclude during crawling
+
+# Universal Exclusion Patterns (language-agnostic)
+universal:
+  # E-commerce functionality
+  - "/cart"
+  - "/checkout"
+  - "/payment"
+  - "/login"
+  - "/register"
+  - "/signup"
+  - "/logout"
+  - "/account"
+  - "/profile"
+  - "/wishlist"
+  - "/compare"
+  
+  # Administrative and utility pages
+  - "/admin"
+  - "/api"
+  - "/ajax"
+  - "/search"
+  - "/sitemap"
+  - "/robots.txt"
+  - "/feed"
+  - "/rss"
+  
+  # File extensions
+  - ".pdf"
+  - ".doc"
+  - ".docx"
+  - ".xls"
+  - ".xlsx"
+  - ".zip"
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".gif"
+  - ".css"
+  - ".js"
+
+# English Language Exclusions
+english:
+  # Content pages
+  - "/about"
+  - "/contact"
+  - "/help"
+  - "/support"
+  - "/faq"
+  - "/blog"
+  - "/news"
+  - "/press"
+  - "/careers"
+  - "/jobs"
+  
+  # Legal and policy pages
+  - "/privacy"
+  - "/terms"
+  - "/conditions"
+  - "/policy"
+  - "/legal"
+  - "/disclaimer"
+  - "/cookies"
+  
+  # Navigation and structure
+  - "/category"
+  - "/categories"
+  - "/tag"
+  - "/tags"
+  - "/archive"
+  - "/page/"
+  - "/pages/"
+  
+  # User functionality
+  - "/reviews"
+  - "/testimonials"
+  - "/feedback"
+  - "/newsletter"
+  - "/subscription"
+
+# Turkish Language Exclusions  
+turkish:
+  # Content pages (Turkish)
+  - "/hakkimizda"      # about us
+  - "/iletisim"        # contact
+  - "/yardim"          # help
+  - "/destek"          # support
+  - "/sss"             # frequently asked questions
+  - "/blog"            # blog (same)
+  - "/haberler"        # news
+  - "/basin"           # press
+  - "/kariyer"         # careers
+  - "/is-ilanlari"     # job postings
+  
+  # Legal and policy pages (Turkish)
+  - "/gizlilik"        # privacy
+  - "/kosullar"        # terms
+  - "/politika"        # policy
+  - "/hukuki"          # legal
+  - "/cerez"           # cookies
+  - "/sorumluluk"      # disclaimer
+  
+  # E-commerce functionality (Turkish)
+  - "/sepet"           # cart
+  - "/odeme"           # payment
+  - "/giris"           # login
+  - "/kayit"           # register
+  - "/hesap"           # account
+  - "/profil"          # profile
+  - "/istek-listesi"   # wishlist
+  - "/karsilastir"     # compare
+  
+  # Navigation and structure (Turkish)
+  - "/kategori"        # category
+  - "/kategoriler"     # categories
+  - "/etiket"          # tag
+  - "/etiketler"       # tags
+  - "/arsiv"           # archive
+  - "/sayfa/"          # page
+  - "/sayfalar/"       # pages
+  
+  # User functionality (Turkish)
+  - "/yorumlar"        # reviews
+  - "/referanslar"     # testimonials
+  - "/geri-bildirim"   # feedback
+  - "/bulten"          # newsletter
+  - "/abonelik"        # subscription
+  
+  # Category pages (Turkish e-commerce specific)
+  - "/magaza"          # store (main page, not product)
+  - "/yesil-cay"       # green tea (category)
+  - "/beyaz-cay"       # white tea (category)  
+  - "/oolong"          # oolong (category)
+  - "/bitki-ve-meyve-caylari"  # herbal and fruit teas
+  - "/teneke-kutu"     # tin box (category)
+  - "/piramit-caylar"  # pyramid teas (category)
+  - "/aksesuarlar"     # accessories (category)
+  - "/tanisma-paketleri"  # introductory packages (category)
+  - "/hediye-paketleri"   # gift packages (category)
+  - "/koleksiyonlar"   # collections (category)
+
+# Platform-Specific Exclusions
+platforms:
+  shopify:
+    - "/collections$"    # Collection listing pages only (exact match)
+    - "/collections/$"   # Collection listing pages only (with slash)
+    - "/apps/"
+    - "/tools/"
+    - "/password"
+    - "/challenge"
+    
+  woocommerce:
+    - "/product-category/"  # Category pages
+    - "/product-tag/"       # Tag pages  
+    - "/shop/page/"         # Pagination
+    - "/wp-admin/"
+    - "/wp-content/"
+    - "/wp-includes/"
+    - "/my-account/"
+    
+  magento:
+    - "/catalogsearch/"
+    - "/customer/"
+    - "/cms/"
+    - "/catalog/category/"  # Category pages
+    - "/downloader/"
+    
+  opencart:
+    - "/index.php?route=account/"
+    - "/index.php?route=checkout/"
+    - "/index.php?route=information/"
+    
+  ikas:
+    - "/collections$"    # Collection listing pages only (exact match)
+    - "/collections/$"   # Collection listing pages only (with slash)
+    - "/apps/"
+    - "/tools/"
+    - "/password"
+    - "/challenge"
+    # Fashion category exclusions for ikas
+    - "/woman"
+    - "/men"
+    - "/clothing"
+    - "/accessories"
+    - "/shoes"
+    - "/bags"
+    - "/dresses"
+    - "/shirts" 
+    - "/skirts"
+    - "/jackets"
+    - "/outerwear"
+    - "/knitwear"
+    - "/jewelry"
+    - "/jewellery"
+    - "/gloves"
+    - "/hats"
+    - "/sunglasses"
+    - "/shoes-1"
+    - "/shirts-1"
+    - "/shirts-2"
+    - "/knitwear-1"
+    - "/knitwear-2"
+    - "/jackets-blazers"
+    - "/outerwear-coats"
+    - "/shoes-accessories"
+    - "/hats-veils"
+    - "/handle-bags"
+
+# Regex Exclusion Patterns
+regex_exclusions:
+  - pattern: "/page/[0-9]+"
+    description: "Pagination pages"
+    
+  - pattern: "/tag/[^/]+/?$"
+    description: "Tag pages"
+    
+  - pattern: "/category/[^/]+/?$" 
+    description: "Category listing pages"
+    
+  - pattern: "/search[/?]"
+    description: "Search pages and queries"
+    
+  - pattern: "/[0-9]{4}/[0-9]{2}/"
+    description: "Date-based archive pages (YYYY/MM/)"
+    
+  - pattern: "\\.(?:css|js|jpg|jpeg|png|gif|pdf|doc|zip)$"
+    description: "File extensions"
+
+# Priority for exclusion matching (higher = more likely to exclude)
+exclusion_priority:
+  exact_match: 100
+  platform_specific: 90
+  language_specific: 80
+  universal: 70
+  regex: 60

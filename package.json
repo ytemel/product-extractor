@@ -1,0 +1,33 @@
+{
+  "name": "web-crawler-pipeline",
+  "version": "1.0.0",
+  "description": "Intelligent web crawler pipeline with configurable extraction and validation",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r dev", 
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean",
+    "crawl": "node packages/orchestrator/dist/cli.js",
+    "analyze": "node packages/site-analyzer/dist/cli.js",
+    "validate": "python3 packages/validator/main.py"
+  },
+  "keywords": [
+    "web-crawling",
+    "data-extraction",
+    "e-commerce",
+    "product-scraping",
+    "configuration-management"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
